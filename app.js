@@ -633,16 +633,9 @@ document.querySelectorAll('.demo-tab').forEach((btn) => {
 document.querySelectorAll('.service-trigger').forEach((trigger) => {
   trigger.addEventListener('click', () => {
     const row = trigger.parentElement;
-    const isActive = row.classList.contains('active');
-    document.querySelectorAll('.service-row').forEach((r) => {
-      r.classList.remove('active');
-      const btn = r.querySelector('.service-trigger');
-      if (btn) btn.setAttribute('aria-expanded', 'false');
-    });
-    if (!isActive) {
-      row.classList.add('active');
-      trigger.setAttribute('aria-expanded', 'true');
-    }
+    const nextActive = !row.classList.contains('active');
+    row.classList.toggle('active', nextActive);
+    trigger.setAttribute('aria-expanded', String(nextActive));
   });
 });
 
