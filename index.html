@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AC+ Team — разработка сайтов для бизнеса</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="chromeCanvas" aria-hidden="true"></canvas>
+
+  <div class="header-wrap">
+    <header class="header">
+      <a href="#top" class="logo">
+        <span class="logo-chrome">AC+</span>
+        <span class="logo-tag">STUDIO</span>
+      </a>
+      <nav class="nav">
+        <a href="#demo">Шоурил</a>
+        <a href="#services">Услуги</a>
+        <a href="#calc">Оценка</a>
+        <a href="#cta">Контакт</a>
+      </nav>
+      <a href="#cta" class="btn btn-chrome header-cta">Обсудить проект</a>
+      <button class="burger" id="burgerBtn" aria-label="Меню">Меню</button>
+    </header>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#demo">Шоурил</a>
+      <a href="#services">Услуги</a>
+      <a href="#calc">Оценка</a>
+      <a href="#cta">Контакт</a>
+      <a href="#cta" class="btn btn-chrome">Обсудить проект</a>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- 1. HERO SHOWREEL -->
+    <section class="hero reveal" id="top">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span class="chrome-dot"></span>
+            Digital-продакшн · Прототип за 24 часа
+          </div>
+          <h1>
+            Сайты,<br />
+            <span class="text-chrome">которые выглядят</span><br />
+            на миллион.
+          </h1>
+          <p class="lead">
+            Проектируем премиальные сайты и веб-сервисы для бизнеса, который хочет выделяться, а не сливаться с шаблонами.
+          </p>
+          <div class="hero-actions">
+            <a href="#cta" class="btn btn-chrome">Запустить проект</a>
+            <a href="#demo" class="btn btn-glass">Смотреть шоурил</a>
+          </div>
+          <div class="hero-facts">
+            <div><strong>24 ч</strong><span>первый живой прототип</span></div>
+            <div><strong>от 3 дней</strong><span>запуск под ключ</span></div>
+            <div><strong>50 / 50</strong><span>поэтапная оплата</span></div>
+          </div>
+        </div>
+
+        <!-- Floating Glass Showreel Showcase -->
+        <div class="showreel-stage" aria-label="Витрина интерфейсов">
+          <img src="assets/chrome-abstract.jpg" alt="" class="chrome-sculpture" aria-hidden="true" />
+          <div class="glass-orb" aria-hidden="true"></div>
+
+          <div class="glass-frame frame-back">
+            <div class="frame-head">
+              <span class="frame-dots"><i></i><i></i><i></i></span>
+              <span class="frame-url">smile-clinic.ru</span>
+            </div>
+            <div class="frame-content">
+              <div class="mini-tag">Стоматология</div>
+              <div class="mini-title">Запись к врачу без звонков</div>
+              <div class="mini-slots">
+                <span>14:00</span><span class="active">16:30</span><span>18:00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-frame frame-front">
+            <div class="frame-head">
+              <span class="frame-dots"><i></i><i></i><i></i></span>
+              <span class="frame-url">zerno-coffee.ru</span>
+            </div>
+            <div class="frame-content">
+              <div class="mini-tag accent">Спешелти-кофейня</div>
+              <div class="mini-title">Предзаказ кофе к вашему приходу</div>
+              <div class="mini-ui-row">
+                <div>
+                  <small>Капучино 300 мл</small>
+                  <b>240 ₽</b>
+                </div>
+                <span class="mini-btn">Заказать →</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-frame frame-side">
+            <div class="frame-head">
+              <span class="frame-dots"><i></i><i></i><i></i></span>
+              <span class="frame-url">forma-studio.ru</span>
+            </div>
+            <div class="frame-content">
+              <div class="mini-tag">Фитнес</div>
+              <div class="mini-title">Пилатес и персональный тренинг</div>
+              <div class="mini-bar"><i></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE NICHE SHOWCASE -->
+    <section class="section reveal" id="demo">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">01 / Интерактивный шоурил</div>
+          <h2>Примерьте уровень на своё дело</h2>
+        </div>
+        <p>Переключайте ниши — мы собрали живые концепты первых экранов, а не сухие макеты.</p>
+      </div>
+
+      <div class="demo-tabs" id="demoTabs">
+        <button class="demo-tab active" data-niche="coffee">Кофейня</button>
+        <button class="demo-tab" data-niche="dentist">Стоматология</button>
+        <button class="demo-tab" data-niche="fitness">Фитнес-студия</button>
+        <button class="demo-tab" data-niche="photo">Фотограф</button>
+        <button class="demo-tab" data-niche="lawyer">Юрист</button>
+        <button class="demo-tab" data-niche="school">Онлайн-школа</button>
+      </div>
+
+      <div class="showcase-browser" id="showcaseBrowser" data-demo-theme="dark">
+        <div class="showcase-topbar">
+          <div class="frame-dots frame-dots-lg"><i></i><i></i><i></i></div>
+          <div class="showcase-url" id="demoUrl">zerno-coffee.ru</div>
+          <div class="showcase-controls">
+            <div class="demo-theme-switch" role="group" aria-label="Тема мини-сайта">
+              <button type="button" class="theme-pill active" data-theme="dark">Тёмная</button>
+              <button type="button" class="theme-pill" data-theme="light">Светлая</button>
+            </div>
+            <div class="showcase-status">Live Concept</div>
+          </div>
+        </div>
+        <div class="showcase-stage" id="demoBody"></div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE STUDIO SERVICES LIST -->
+    <section class="section reveal" id="services">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">02 / Форматы работы</div>
+          <h2>Услуги без лишней «воды»</h2>
+        </div>
+        <p>Нажмите на любой формат, чтобы увидеть состав работ, сроки и честную стартовую цену.</p>
+      </div>
+
+      <div class="service-list" id="serviceList">
+        <div class="service-row active">
+          <button class="service-trigger" type="button">
+            <span class="s-num">01</span>
+            <span class="s-name">Лендинги · чаще всего заказывают</span>
+            <span class="s-meta">от 12 000 ₽ · от 3 дней</span>
+            <span class="s-arrow">↗</span>
+          </button>
+          <div class="service-detail">
+            <p>Один экран, одна цель: заявка. Входит структура и тексты блоков, уникальный дизайн и мобильная версия, форма заявки в Telegram/почту, аналитика, базовая SEO-настройка и запуск на домене.</p>
+          </div>
+        </div>
+
+        <div class="service-row">
+          <button class="service-trigger" type="button">
+            <span class="s-num">02</span>
+            <span class="s-name">Корпоративные сайты</span>
+            <span class="s-meta">от 24 000 ₽ · от 10 дней</span>
+            <span class="s-arrow">↗</span>
+          </button>
+          <div class="service-detail">
+            <p>Структура, каталог, блог. Несколько разделов (о компании, услуги, каталог, новости, контакты), фирменный дизайн, формы, карта и SEO-настройка каждой страницы.</p>
+          </div>
+        </div>
+
+        <div class="service-row">
+          <button class="service-trigger" type="button">
+            <span class="s-num">03</span>
+            <span class="s-name">Интернет-магазины</span>
+            <span class="s-meta">от 36 000 ₽ · от 14 дней</span>
+            <span class="s-arrow">↗</span>
+          </button>
+          <div class="service-detail">
+            <p>Каталог с фильтрами, корзина и онлайн-оплата без комиссий маркетплейсов. Уведомления о заказах в Telegram/почту, панель управления товарами и подключение служб доставки.</p>
+          </div>
+        </div>
+
+        <div class="service-row">
+          <button class="service-trigger" type="button">
+            <span class="s-num">04</span>
+            <span class="s-name">Сайты-портфолио</span>
+            <span class="s-meta">от 8 000 ₽ · от 4 дней</span>
+            <span class="s-arrow">↗</span>
+          </button>
+          <div class="service-detail">
+            <p>Работы в лучшем свете: для фотографов, дизайнеров, архитекторов и мастеров. Галерея кейсов, страница «обо мне», услуги, цены, отзывы и быстрая загрузка фото.</p>
+          </div>
+        </div>
+
+        <div class="service-row">
+          <button class="service-trigger" type="button">
+            <span class="s-num">05</span>
+            <span class="s-name">Веб-приложения</span>
+            <span class="s-meta">от 40 000 ₽ · от 21 дня</span>
+            <span class="s-arrow">↗</span>
+          </button>
+          <div class="service-detail">
+            <p>Кабинеты, сервисы, панели и онлайн-запись под ваш процесс. Проектирование сценариев, регистрация, роли, база данных и интеграции с оплатой, CRM и мессенджерами.</p>
+          </div>
+        </div>
+
+        <div class="service-row">
+          <button class="service-trigger" type="button">
+            <span class="s-num">06</span>
+            <span class="s-name">Боты и интеграции</span>
+            <span class="s-meta">от 5 000 ₽ · от 3 дней</span>
+            <span class="s-arrow">↗</span>
+          </button>
+          <div class="service-detail">
+            <p>Telegram, CRM, платежи. Боты для заявок, записи и продаж, связка сайта с CRM и таблицами, приём оплаты по запросу и понятная инструкция по работе.</p>
+          </div>
+        </div>
+
+        <div class="service-row">
+          <button class="service-trigger" type="button">
+            <span class="s-num">07</span>
+            <span class="s-name">Доработка и редизайн</span>
+            <span class="s-meta">от 12 000 ₽ · от 2 дней</span>
+            <span class="s-arrow">↗</span>
+          </button>
+          <div class="service-detail">
+            <p>Освежаем и ускоряем текущий сайт: разбор слабых мест, новый дизайн, мобильная адаптация, ускорение загрузки и правки структуры с текстами.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="turnkey-box">
+        <div class="turnkey-head">
+          <div>
+            <div class="panel-label">Входит в каждый проект</div>
+            <h3>Запуск под ключ — без доплат</h3>
+          </div>
+          <p>Мы рядом от первого созвона до работающего сайта. После запуска сайт полностью ваш.</p>
+        </div>
+        <div class="turnkey-grid">
+          <div class="turnkey-step"><span>01</span><strong>Домен</strong><small>Поможем выбрать и купить адрес сайта — на ваше имя</small></div>
+          <div class="turnkey-step"><span>02</span><strong>Хостинг</strong><small>Подберём и арендуем сервер под ваш сайт — тоже на вас</small></div>
+          <div class="turnkey-step"><span>03</span><strong>Настройка</strong><small>HTTPS, форма заявок, аналитика, проверка на телефонах</small></div>
+          <div class="turnkey-step"><span>04</span><strong>Передача</strong><small>Отдаём сайт, все доступы и понятную инструкцию</small></div>
+        </div>
+        <div class="turnkey-note">После запуска вы сами оплачиваете хостинг и домен напрямую провайдеру — обычно 200–500 ₽ в месяц. Нам — ничего: ни абонентской платы, ни подписок.</div>
+      </div>
+    </section>
+
+    <!-- 4. COMPACT CALCULATOR + PROCESS -->
+    <section class="section reveal" id="calc">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">03 / Оценка и процесс</div>
+          <h2>Прикиньте бюджет за 10 секунд</h2>
+        </div>
+      </div>
+
+      <div class="calc-process-grid">
+        <div class="glass-panel calc-panel">
+          <div class="panel-label">Что делаем</div>
+          <div class="chip-group" id="calcTypes">
+            <button type="button" class="chip active" data-price="12000" data-days="3">Лендинг <span class="chip-p">12 000 ₽</span></button>
+            <button type="button" class="chip" data-price="24000" data-days="10">Корпоративный <span class="chip-p">24 000 ₽</span></button>
+            <button type="button" class="chip" data-price="36000" data-days="14">Магазин <span class="chip-p">36 000 ₽</span></button>
+            <button type="button" class="chip" data-price="8000" data-days="4">Портфолио <span class="chip-p">8 000 ₽</span></button>
+            <button type="button" class="chip" data-price="40000" data-days="21">Веб-приложение <span class="chip-p">40 000 ₽</span></button>
+          </div>
+
+          <div class="panel-label">Что добавить</div>
+          <div class="chip-group" id="calcAddons">
+            <button type="button" class="chip" data-price="5000" data-days="2">Онлайн-оплата <span class="chip-p">+5 000 ₽</span></button>
+            <button type="button" class="chip" data-price="4000" data-days="1">Бот для заявок <span class="chip-p">+4 000 ₽</span></button>
+            <button type="button" class="chip" data-price="3000" data-days="1">Тексты под ключ <span class="chip-p">+3 000 ₽</span></button>
+            <button type="button" class="chip" data-price="5000" data-days="2">Логотип и стиль <span class="chip-p">+5 000 ₽</span></button>
+            <button type="button" class="chip" data-price="4000" data-days="2">SEO-старт <span class="chip-p">+4 000 ₽</span></button>
+            <button type="button" class="chip" data-price="6000" data-days="2">Английская версия <span class="chip-p">+6 000 ₽</span></button>
+          </div>
+
+          <div class="calc-result-bar">
+            <div>
+              <div class="calc-total" id="calcPrice">от 12 000 ₽</div>
+              <div class="calc-days" id="calcDays">Срок: от 3 дней · Запуск под ключ включён</div>
+            </div>
+            <a href="#cta" class="btn btn-chrome" id="applyCalcBtn">Перенести в заявку</a>
+          </div>
+        </div>
+
+        <div class="glass-panel process-panel">
+          <div class="panel-label">Как идём к запуску</div>
+          <ol class="process-steps">
+            <li>
+              <span>01</span>
+              <div><strong>Короткий созвон / чат</strong><small>15 минут на понимание задачи и стиля</small></div>
+            </li>
+            <li>
+              <span>02</span>
+              <div><strong>Прототип за 24 часа</strong><small>Показываем живую первую версию</small></div>
+            </li>
+            <li>
+              <span>03</span>
+              <div><strong>Полировка деталей</strong><small>Доводим визуал, тексты и анимации</small></div>
+            </li>
+            <li>
+              <span>04</span>
+              <div><strong>Релиз и передача</strong><small>Подключаем домен и отдаём доступы</small></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FINAL CTA -->
+    <section class="section reveal" id="cta">
+      <div class="cta-glass">
+        <div class="cta-copy">
+          <div class="section-kicker">04 / Старт</div>
+          <h2>Готовы сделать сайт, который цепляет?</h2>
+          <p>Расскажите пару слов о проекте — предложим концепцию и покажем первый прототип уже через 24 часа.</p>
+          <div class="cta-direct">
+            <a href="mailto:team.ac.plus@gmail.com">team.ac.plus@gmail.com</a>
+            <span>·</span>
+            <a href="https://t.me/acplus_team_bot" target="_blank" rel="noopener noreferrer">@acplus_team_bot</a>
+            <span>·</span>
+            <span>Без навязчивых звонков</span>
+          </div>
+        </div>
+        <form class="cta-form" id="leadForm">
+          <input class="input" type="text" id="leadName" placeholder="Как вас зовут" required />
+          <input class="input" type="text" id="leadContact" placeholder="Telegram (@username) или телефон" required />
+          <textarea class="input" id="leadMessage" rows="3" placeholder="О проекте: ниша, задача или ссылка на текущий сайт"></textarea>
+          <button type="submit" class="btn btn-chrome btn-full">Отправить заявку</button>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>© 2026 AC+ Team · Сайты, которые работают на ваше дело.</div>
+      <div class="footer-links">
+        <a href="mailto:team.ac.plus@gmail.com">team.ac.plus@gmail.com</a>
+        <a href="https://t.me/acplus_team_bot" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="#top">Наверх ↑</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
