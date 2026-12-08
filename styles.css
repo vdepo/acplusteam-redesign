@@ -1748,9 +1748,9 @@ h1 {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(16, 14, 12, 0.12) 30%, rgba(16, 14, 12, 0.85) 100%);
+  background: linear-gradient(180deg, rgba(16, 14, 12, 0.58) 0%, rgba(16, 14, 12, 0.25) 38%, rgba(16, 14, 12, 0.78) 68%, rgba(16, 14, 12, 0.96) 100%);
 }
-.photo-tile > * { position: relative; z-index: 1; }
+.photo-tile > * { position: relative; z-index: 1; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75); }
 .photo-quote {
   font-style: italic;
   font-size: 15px;
@@ -1946,6 +1946,14 @@ h1 {
   }
   .proto { padding: 16px; min-height: auto; }
   .proto-nav { flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .proto-lawyer .proto-nav { flex-wrap: nowrap; gap: 8px; }
+  .proto-lawyer .proto-brand { font-size: 12px; white-space: nowrap; }
+  .proto-lawyer .proto-nav .proto-btn { padding: 6px 10px; font-size: 11px; white-space: nowrap; }
+  .coffee-metric { padding: 8px 6px; }
+  .coffee-metric span { font-size: 10px; line-height: 1.25; display: block; }
+  .proto-school .proto-h { line-height: 1.32; }
+  .cta-direct { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .cta-direct a + span { display: none; }
   .dentist-doc { flex-wrap: wrap; gap: 8px; }
   .dentist-trust { flex-wrap: wrap; gap: 8px 14px; }
   .dentist-card { padding: 14px; }

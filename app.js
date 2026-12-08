@@ -99,9 +99,15 @@ document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 // Mobile menu
 const burgerBtn = document.getElementById('burgerBtn');
 const mobileMenu = document.getElementById('mobileMenu');
-burgerBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+burgerBtn.addEventListener('click', () => {
+  const isOpen = mobileMenu.classList.toggle('open');
+  burgerBtn.setAttribute('aria-expanded', String(isOpen));
+});
 mobileMenu.querySelectorAll('a').forEach((a) => {
-  a.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    burgerBtn.setAttribute('aria-expanded', 'false');
+  });
 });
 
 // Interactive niche showcase — 6 distinct live site prototypes with Dark/Light theme support
@@ -395,7 +401,7 @@ const prototypes = {
                       <div class="fit-row">
                         <div>
                           <div><span class="fit-time">${c.time}</span><strong>${c.title}</strong></div>
-                          <small style="color:var(--p-muted); font-size:11px;">${c.coach} · ${isBooked ? c.spots - 1 : c.spots} мест</small>
+                          <small style="color:var(--p-muted); font-size:11px;">${c.coach} · ${(() => { const n = isBooked ? c.spots - 1 : c.spots; return `${n} ${pluralRu(n, ['место', 'места', 'мест'])}`; })()}</small>
                         </div>
                         <button class="fit-book-btn ${isBooked ? 'booked' : ''}" data-id="${c.id}">
                           ${isBooked ? '✓ Место ваше' : 'Занять'}
@@ -628,10 +634,29 @@ document.querySelectorAll('.service-trigger').forEach((trigger) => {
   trigger.addEventListener('click', () => {
     const row = trigger.parentElement;
     const isActive = row.classList.contains('active');
-    document.querySelectorAll('.service-row').forEach((r) => r.classList.remove('active'));
-    if (!isActive) row.classList.add('active');
+    document.querySelectorAll('.service-row').forEach((r) => {
+      r.classList.remove('active');
+      const btn = r.querySelector('.service-trigger');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+    if (!isActive) {
+      row.classList.add('active');
+      trigger.setAttribute('aria-expanded', 'true');
+    }
   });
 });
+
+function pluralRu(n, forms) {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return forms[0];
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return forms[1];
+  return forms[2];
+}
+
+function pluralDaysGenitive(n) {
+  return n % 10 === 1 && n % 100 !== 11 ? 'дня' : 'дней';
+}
 
 // Calculator
 function getCalcState() {
@@ -657,7 +682,7 @@ function getCalcState() {
 function updateCalc() {
   const state = getCalcState();
   document.getElementById('calcPrice').textContent = `от ${state.price.toLocaleString('ru-RU')} ₽`;
-  document.getElementById('calcDays').textContent = `Срок: от ${state.days} дней · Запуск под ключ включён`;
+  document.getElementById('calcDays').textContent = `Срок: от ${state.days} ${pluralDaysGenitive(state.days)} · Запуск под ключ включён`;
 }
 
 document.querySelectorAll('#calcTypes .chip').forEach((chip) => {
@@ -679,13 +704,30 @@ document.getElementById('applyCalcBtn').addEventListener('click', () => {
   const state = getCalcState();
   const addonsText = state.addons.length ? `, опции: ${state.addons.join(', ')}` : '';
   document.getElementById('leadMessage').value =
-    `Интересует: ${state.type}${addonsText} (ориентир от ${state.price.toLocaleString('ru-RU')} ₽, от ${state.days} дней).`;
+    `Интересует: ${state.type}${addonsText} (ориентир от ${state.price.toLocaleString('ru-RU')} ₽, от ${state.days} ${pluralDaysGenitive(state.days)}).`;
 });
 
 // Form submit
+function isValidContact(value) {
+  const trimmed = value.trim();
+  if (/^@[a-zA-Z0-9_]{4,32}$/.test(trimmed)) return true;
+  if (/^\+?[\d\s\-()]{10,20}$/.test(trimmed)) {
+    const digits = trimmed.replace(/\D/g, '');
+    return digits.length >= 10 && digits.length <= 15;
+  }
+  return false;
+}
+
 document.getElementById('leadForm').addEventListener('submit', (e) => {
   e.preventDefault();
   const name = document.getElementById('leadName').value.trim();
-  document.getElementById('formStatus').textContent = `Спасибо, ${name}! Заявка принята (демо-режим).`;
+  const contactInput = document.getElementById('leadContact');
+  const statusEl = document.getElementById('formStatus');
+  if (!isValidContact(contactInput.value)) {
+    statusEl.textContent = 'Укажите корректный Telegram (@username) или номер телефона.';
+    contactInput.focus();
+    return;
+  }
+  statusEl.textContent = `Спасибо, ${name}! Заявка принята (демо-режим).`;
   e.target.reset();
 });
