@@ -86,8 +86,14 @@
 
         <!-- Floating Glass Showreel Showcase -->
         <div class="showreel-stage" aria-label="Витрина интерфейсов">
-          <img src="assets/chrome-abstract.jpg" alt="" class="chrome-sculpture chrome-sculpture-dark" aria-hidden="true" />
-          <img src="assets/chrome-abstract-light.jpg" alt="" class="chrome-sculpture chrome-sculpture-light" aria-hidden="true" />
+          <picture>
+            <source srcset="assets/chrome-abstract.webp" type="image/webp" />
+            <img src="assets/chrome-abstract.jpg" alt="" class="chrome-sculpture chrome-sculpture-dark" aria-hidden="true" decoding="async" fetchpriority="high" />
+          </picture>
+          <picture>
+            <source srcset="assets/chrome-abstract-light.webp" type="image/webp" />
+            <img src="assets/chrome-abstract-light.jpg" alt="" class="chrome-sculpture chrome-sculpture-light" aria-hidden="true" decoding="async" fetchpriority="high" />
+          </picture>
           <div class="glass-orb" aria-hidden="true"></div>
 
           <div class="glass-frame frame-back">

@@ -1,17 +1,39 @@
-// Subtle silver/iridescent ambient canvas
+// Adaptive performance mode for low-end / mobile devices
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isLowEndDevice =
+  prefersReducedMotion ||
+  (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+  (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
+  window.innerWidth <= 768;
+
+if (isLowEndDevice) {
+  document.documentElement.classList.add('perf-lite');
+}
+
+// Subtle silver/iridescent ambient canvas (downscaled buffer + FPS cap + visibility pause)
 const canvas = document.getElementById('chromeCanvas');
-const ctx = canvas.getContext('2d');
-let w, h, t = 0;
+const ctx = canvas ? canvas.getContext('2d', { alpha: true }) : null;
+let w = 0, h = 0, t = 0;
+let rafId = null;
+let lastFrameTime = 0;
+const CANVAS_SCALE = isLowEndDevice ? 0.25 : 0.35;
+const FRAME_INTERVAL = isLowEndDevice ? 1000 / 15 : 1000 / 30;
 
 function resizeCanvas() {
-  w = canvas.width = window.innerWidth;
-  h = canvas.height = window.innerHeight;
+  if (!canvas) return;
+  w = canvas.width = Math.max(1, Math.floor(window.innerWidth * CANVAS_SCALE));
+  h = canvas.height = Math.max(1, Math.floor(window.innerHeight * CANVAS_SCALE));
 }
-window.addEventListener('resize', resizeCanvas);
+
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(resizeCanvas, 150);
+}, { passive: true });
 resizeCanvas();
 
-function drawAmbient() {
-  t += 0.004;
+function renderAmbientFrame() {
+  if (!ctx) return;
   ctx.clearRect(0, 0, w, h);
 
   const g1 = ctx.createRadialGradient(
@@ -29,9 +51,36 @@ function drawAmbient() {
 
   ctx.fillStyle = g1;
   ctx.fillRect(0, 0, w, h);
-  requestAnimationFrame(drawAmbient);
 }
-drawAmbient();
+
+function drawAmbient(now = 0) {
+  if (document.hidden) {
+    rafId = null;
+    return;
+  }
+  if (now - lastFrameTime >= FRAME_INTERVAL) {
+    const dt = lastFrameTime ? (now - lastFrameTime) / 16.67 : 1;
+    t += 0.004 * Math.min(dt, 4);
+    lastFrameTime = now;
+    renderAmbientFrame();
+  }
+  if (!prefersReducedMotion) {
+    rafId = requestAnimationFrame(drawAmbient);
+  }
+}
+
+if (ctx) {
+  renderAmbientFrame();
+  if (!prefersReducedMotion) {
+    rafId = requestAnimationFrame(drawAmbient);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !rafId) {
+        lastFrameTime = performance.now();
+        rafId = requestAnimationFrame(drawAmbient);
+      }
+    });
+  }
+}
 
 // Scroll reveal
 const observer = new IntersectionObserver(
