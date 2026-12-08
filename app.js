@@ -22,9 +22,10 @@ function drawAmbient() {
     h * 0.2,
     Math.max(w, h) * 0.55
   );
-  g1.addColorStop(0, 'rgba(167, 139, 250, 0.12)');
-  g1.addColorStop(0.45, 'rgba(56, 189, 248, 0.04)');
-  g1.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  const isLight = document.documentElement.dataset.theme === 'light';
+  g1.addColorStop(0, isLight ? 'rgba(167, 139, 250, 0.16)' : 'rgba(167, 139, 250, 0.12)');
+  g1.addColorStop(0.45, isLight ? 'rgba(56, 189, 248, 0.08)' : 'rgba(56, 189, 248, 0.04)');
+  g1.addColorStop(1, isLight ? 'rgba(250, 250, 252, 0)' : 'rgba(0, 0, 0, 0)');
 
   ctx.fillStyle = g1;
   ctx.fillRect(0, 0, w, h);
@@ -58,12 +59,56 @@ mobileMenu.querySelectorAll('a').forEach((a) => {
 const demoBody = document.getElementById('demoBody');
 const demoUrl = document.getElementById('demoUrl');
 const showcaseBrowser = document.getElementById('showcaseBrowser');
+const themeToggle = document.getElementById('themeToggle');
+const THEME_STORAGE_KEY = 'acplus-theme';
+
+function setDemoTheme(theme) {
+  if (!showcaseBrowser) return;
+  showcaseBrowser.dataset.demoTheme = theme;
+  document.querySelectorAll('.theme-pill').forEach((b) => {
+    b.classList.toggle('active', b.dataset.theme === theme);
+  });
+}
+
+function applySiteTheme(theme, persist = false) {
+  document.documentElement.dataset.theme = theme;
+  if (persist) {
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch (e) {}
+  }
+  if (themeToggle) {
+    themeToggle.setAttribute(
+      'aria-label',
+      theme === 'light' ? 'Включить тёмную тему' : 'Включить светлую тему'
+    );
+  }
+  setDemoTheme(theme);
+}
+
+const initialTheme =
+  document.documentElement.dataset.theme ||
+  (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+applySiteTheme(initialTheme, false);
+
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    applySiteTheme(next, true);
+  });
+}
+
+const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: light)');
+colorSchemeQuery.addEventListener('change', (e) => {
+  try {
+    if (localStorage.getItem(THEME_STORAGE_KEY)) return;
+  } catch (err) {}
+  applySiteTheme(e.matches ? 'light' : 'dark', false);
+});
 
 document.querySelectorAll('.theme-pill').forEach((btn) => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.theme-pill').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    showcaseBrowser.dataset.demoTheme = btn.dataset.theme;
+    setDemoTheme(btn.dataset.theme);
   });
 });
 

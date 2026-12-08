@@ -8,6 +8,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('acplus-theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <canvas id="chromeCanvas" aria-hidden="true"></canvas>
@@ -24,8 +33,19 @@
         <a href="#calc">Оценка</a>
         <a href="#cta">Контакт</a>
       </nav>
-      <a href="#cta" class="btn btn-chrome header-cta">Обсудить проект</a>
-      <button class="burger" id="burgerBtn" aria-label="Меню">Меню</button>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему" title="Переключить тему">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+        <a href="#cta" class="btn btn-chrome header-cta">Обсудить проект</a>
+        <button class="burger" id="burgerBtn" aria-label="Меню">Меню</button>
+      </div>
     </header>
     <div class="mobile-menu" id="mobileMenu">
       <a href="#demo">Шоурил</a>
@@ -66,7 +86,8 @@
 
         <!-- Floating Glass Showreel Showcase -->
         <div class="showreel-stage" aria-label="Витрина интерфейсов">
-          <img src="assets/chrome-abstract.jpg" alt="" class="chrome-sculpture" aria-hidden="true" />
+          <img src="assets/chrome-abstract.jpg" alt="" class="chrome-sculpture chrome-sculpture-dark" aria-hidden="true" />
+          <img src="assets/chrome-abstract-light.jpg" alt="" class="chrome-sculpture chrome-sculpture-light" aria-hidden="true" />
           <div class="glass-orb" aria-hidden="true"></div>
 
           <div class="glass-frame frame-back">
