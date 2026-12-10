@@ -54,6 +54,8 @@ section, [id] { scroll-margin-top: 96px; }
   pointer-events: none;
   z-index: 0;
   opacity: 0.55;
+  transform: translateZ(0);
+  contain: strict;
 }
 
 .container {
@@ -73,7 +75,7 @@ section, [id] { scroll-margin-top: 96px; }
 }
 .reveal.visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 /* Header */
@@ -362,6 +364,7 @@ h1 {
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  isolation: isolate;
 }
 
 .chrome-sculpture {
@@ -376,6 +379,7 @@ h1 {
   mask-image: radial-gradient(closest-side, black 55%, transparent 100%);
   -webkit-mask-image: radial-gradient(closest-side, black 55%, transparent 100%);
   pointer-events: none;
+  transform: translateZ(0);
 }
 
 .chrome-sculpture-light { display: none; }
@@ -388,12 +392,12 @@ h1 {
 
 .glass-orb {
   position: absolute;
-  width: 320px;
-  height: 320px;
+  width: 460px;
+  height: 460px;
   border-radius: 50%;
-  background: var(--iridescent);
-  filter: blur(70px);
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.24) 0%, rgba(56, 189, 248, 0.12) 40%, transparent 72%);
   pointer-events: none;
+  transform: translateZ(0);
 }
 
 .glass-frame {
@@ -405,12 +409,15 @@ h1 {
   border-radius: 18px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 24px 50px rgba(0, 0, 0, 0.75);
   overflow: hidden;
-  transition: transform 0.35s ease, border-color 0.35s ease;
+  transition: transform 0.35s ease;
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 .glass-frame:hover {
   border-color: rgba(255, 255, 255, 0.36);
-  transform: translateY(-4px);
+  transform: translate3d(0, -4px, 0);
 }
 
 .frame-front {
@@ -2233,7 +2240,7 @@ h1 {
 /* ============================================================
    Performance optimizations (LCP, scroll FPS, low-end devices)
    ============================================================ */
-section:not(.hero) {
+section:not(.hero):not(#demo) {
   content-visibility: auto;
   contain-intrinsic-size: auto 650px;
 }
