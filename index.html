@@ -2,11 +2,31 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AC+ Team — разработка сайтов для бизнеса</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://images.unsplash.com https://mc.yandex.ru https://mc.yandex.com; connect-src 'self' https://mc.yandex.ru https://mc.yandex.com wss://mc.yandex.ru wss://mc.yandex.com; frame-src blob: https://mc.yandex.ru https://mc.yandex.com; child-src blob: https://mc.yandex.ru https://mc.yandex.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#000000" />
+<title>AC+ Team (ACplus Team) — разработка сайтов для бизнеса | acplusteam.ru</title>
+<meta name="description" content="AC+ Team (ACplus Team, Эй-Си Плюс) — веб-студия: лендинги, интернет-магазины, портфолио, сервисы и Telegram-боты для бизнеса и частных специалистов. Прототип сайта за 24 часа, запуск под ключ.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://acplusteam.ru/">
+<meta property="og:site_name" content="AC+ Team">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://acplusteam.ru/">
+<meta property="og:title" content="AC+ Team (ACplus Team) — разработка сайтов для бизнеса">
+<meta property="og:description" content="Лендинги, магазины, портфолио, сервисы и боты. Прототип за 24 часа, запуск под ключ.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://acplusteam.ru/#org","name":"AC+ Team","alternateName":["ACplus Team","AC Plus Team","AC plus team","Acplusteam","ACplusteam","Эй-Си Плюс","АС+ Team"],"url":"https://acplusteam.ru/","email":"team.ac.plus@gmail.com","sameAs":["https://t.me/acplus_team_bot"],"description":"Веб-студия AC+ Team: сайты, лендинги, интернет-магазины и Telegram-боты для бизнеса и частных специалистов.","areaServed":"RU","knowsLanguage":"ru"},
+{"@type":"WebSite","@id":"https://acplusteam.ru/#site","url":"https://acplusteam.ru/","name":"AC+ Team","alternateName":["ACplus Team","acplusteam.ru"],"inLanguage":"ru","publisher":{"@id":"https://acplusteam.ru/#org"}}
+]}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060D18'/%3E%3Cpath d='M44 18v24M32 30h24' stroke='%2322E6F2' stroke-width='7' stroke-linecap='round'/%3E%3Ctext x='6' y='44' font-size='26' font-weight='700' fill='%2322E6F2' font-family='sans-serif'%3EAC%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script>
     (function () {
@@ -23,15 +43,15 @@
 
   <div class="header-wrap">
     <header class="header">
-      <a href="#top" class="logo">
+      <a href="#top" class="logo" aria-label="AC+ Team, на главную">
         <span class="logo-chrome">AC+</span>
-        <span class="logo-tag">STUDIO</span>
+        <span class="logo-tag">TEAM</span>
       </a>
-      <nav class="nav">
+      <nav class="nav" aria-label="Главное меню">
         <a href="#demo">Примеры</a>
         <a href="#services">Услуги</a>
-        <a href="#calc">Оценка</a>
-        <a href="#cta">Контакт</a>
+        <a href="#calc">Цены</a>
+        <a href="#faq">Вопросы</a>
       </nav>
       <div class="header-actions">
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему" title="Переключить тему">
@@ -50,8 +70,8 @@
     <div class="mobile-menu" id="mobileMenu">
       <a href="#demo">Примеры</a>
       <a href="#services">Услуги</a>
-      <a href="#calc">Оценка</a>
-      <a href="#cta">Контакт</a>
+      <a href="#calc">Цены</a>
+      <a href="#faq">Вопросы</a>
       <a href="#cta" class="btn btn-chrome">Обсудить проект</a>
     </div>
   </div>
@@ -63,29 +83,28 @@
         <div class="hero-copy">
           <div class="eyebrow-pill">
             <span class="chrome-dot"></span>
-            Digital-продакшн · Прототип за 24 часа
+            Сайты для бизнеса и частных специалистов
           </div>
           <h1>
-            Сайты,<br />
-            <span class="text-chrome">которые выглядят</span><br />
-            на миллион.
+            Сайт для дела,<br />
+            <span class="text-chrome">а&nbsp;не для галочки.</span>
           </h1>
           <p class="lead">
-            Проектируем премиальные сайты и веб-сервисы для бизнеса, который хочет выделяться, а не сливаться с шаблонами.
+            Лендинги, магазины, портфолио и сервисы. Продумываем сайт вместе с вами, ускоряем разработку современными инструментами и вручную проверяем каждую деталь — прототип покажем уже на следующий день.
           </p>
           <div class="hero-actions">
-            <a href="#cta" class="btn btn-chrome">Запустить проект</a>
-            <a href="#demo" class="btn btn-glass">Смотреть примеры</a>
+            <a href="#cta" class="btn btn-chrome">Обсудить проект</a>
+            <a href="#calc" class="btn btn-glass">Рассчитать стоимость</a>
           </div>
           <div class="hero-facts">
-            <div><strong>24 часа</strong><span>и рабочий прототип у вас</span></div>
-            <div><strong>от 3 дней</strong><span>запуск под ключ</span></div>
-            <div><strong>50 / 50</strong><span>после договора и по сдаче</span></div>
+            <div><strong>24 часа</strong><span>до первого прототипа</span></div>
+            <div><strong>от 3 дней</strong><span>до готового сайта</span></div>
+            <div><strong>50 / 50</strong><span>оплата: старт и запуск</span></div>
           </div>
         </div>
 
         <!-- Floating Glass Showreel Showcase -->
-        <div class="showreel-stage" aria-label="Витрина интерфейсов">
+        <div class="showreel-stage" aria-hidden="true">
           <picture>
             <source srcset="assets/chrome-abstract.webp" type="image/webp" />
             <img src="assets/chrome-abstract.jpg" alt="" class="chrome-sculpture chrome-sculpture-dark" aria-hidden="true" decoding="async" fetchpriority="high" />
@@ -147,19 +166,23 @@
     <section class="section reveal" id="demo">
       <div class="section-head">
         <div>
-          <div class="section-kicker">01 / Интерактивные примеры</div>
-          <h2>Примерьте уровень на своё дело</h2>
+          <div class="section-kicker">01 / Примеры</div>
+          <h2>Примерьте сайт на своё дело</h2>
         </div>
-        <p>Переключайте ниши — мы собрали живые концепты первых экранов, а не сухие макеты.</p>
+        <p>Выберите сферу — покажем, как мог бы выглядеть первый экран. Каждый проект рисуем с нуля, под вас.</p>
       </div>
 
-      <div class="demo-tabs" id="demoTabs">
-        <button class="demo-tab active" data-niche="coffee">Кофейня</button>
-        <button class="demo-tab" data-niche="dentist">Стоматология</button>
-        <button class="demo-tab" data-niche="fitness">Фитнес-студия</button>
-        <button class="demo-tab" data-niche="photo">Фотограф</button>
-        <button class="demo-tab" data-niche="lawyer">Юрист</button>
-        <button class="demo-tab" data-niche="school">Онлайн-школа</button>
+      <div class="demo-tabs-wrap">
+        <button type="button" class="tab-arrow" id="tabPrev" aria-label="Предыдущий пример"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="demo-tabs" id="demoTabs" role="group" aria-label="Сфера бизнеса">
+          <button class="demo-tab active" type="button" aria-pressed="true" data-niche="coffee">Кофейня</button>
+          <button class="demo-tab" type="button" aria-pressed="false" data-niche="dentist">Стоматология</button>
+          <button class="demo-tab" type="button" aria-pressed="false" data-niche="fitness">Фитнес-студия</button>
+          <button class="demo-tab" type="button" aria-pressed="false" data-niche="photo">Фотограф</button>
+          <button class="demo-tab" type="button" aria-pressed="false" data-niche="lawyer">Юрист</button>
+          <button class="demo-tab" type="button" aria-pressed="false" data-niche="school">Онлайн-школа</button>
+        </div>
+        <button type="button" class="tab-arrow" id="tabNext" aria-label="Следующий пример"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
 
       <div class="showcase-browser" id="showcaseBrowser" data-demo-theme="dark">
@@ -171,7 +194,7 @@
               <button type="button" class="theme-pill active" data-theme="dark">Тёмная</button>
               <button type="button" class="theme-pill" data-theme="light">Светлая</button>
             </div>
-            <div class="showcase-status">Live Concept</div>
+            <div class="showcase-status">Пример</div>
           </div>
         </div>
         <div class="showcase-stage" id="demoBody"></div>
@@ -193,7 +216,7 @@
           <button class="service-trigger" type="button" aria-expanded="true">
             <span class="s-num">01</span>
             <span class="s-name">Лендинги · чаще всего заказывают</span>
-            <span class="s-meta">от 20 000 ₽ · от 3 дней</span>
+            <span class="s-meta">от 12 000 ₽ · от 3 дней</span>
             <span class="s-arrow">↗</span>
           </button>
           <div class="service-detail">
@@ -205,7 +228,7 @@
           <button class="service-trigger" type="button" aria-expanded="false">
             <span class="s-num">02</span>
             <span class="s-name">Корпоративные сайты</span>
-            <span class="s-meta">от 45 000 ₽ · от 10 дней</span>
+            <span class="s-meta">от 24 000 ₽ · от 10 дней</span>
             <span class="s-arrow">↗</span>
           </button>
           <div class="service-detail">
@@ -217,7 +240,7 @@
           <button class="service-trigger" type="button" aria-expanded="false">
             <span class="s-num">03</span>
             <span class="s-name">Интернет-магазины</span>
-            <span class="s-meta">от 60 000 ₽ · от 14 дней</span>
+            <span class="s-meta">от 36 000 ₽ · от 14 дней</span>
             <span class="s-arrow">↗</span>
           </button>
           <div class="service-detail">
@@ -229,7 +252,7 @@
           <button class="service-trigger" type="button" aria-expanded="false">
             <span class="s-num">04</span>
             <span class="s-name">Сайты-портфолио</span>
-            <span class="s-meta">от 15 000 ₽ · от 4 дней</span>
+            <span class="s-meta">от 8 000 ₽ · от 4 дней</span>
             <span class="s-arrow">↗</span>
           </button>
           <div class="service-detail">
@@ -241,7 +264,7 @@
           <button class="service-trigger" type="button" aria-expanded="false">
             <span class="s-num">05</span>
             <span class="s-name">Веб-приложения</span>
-            <span class="s-meta">от 80 000 ₽ · от 21 дня</span>
+            <span class="s-meta">от 40 000 ₽ · от 21 дня</span>
             <span class="s-arrow">↗</span>
           </button>
           <div class="service-detail">
@@ -296,7 +319,7 @@
     <section class="section reveal" id="calc">
       <div class="section-head">
         <div>
-          <div class="section-kicker">03 / Оценка и процесс</div>
+          <div class="section-kicker">03 / Цены и процесс</div>
           <h2>Прикиньте бюджет за 10 секунд</h2>
         </div>
       </div>
@@ -305,29 +328,30 @@
         <div class="glass-panel calc-panel">
           <div class="panel-label">Что делаем</div>
           <div class="chip-group" id="calcTypes">
-            <button type="button" class="chip active" data-price="20000" data-days="3">Лендинг <span class="chip-p">20 000 ₽</span></button>
-            <button type="button" class="chip" data-price="45000" data-days="10">Корпоративный <span class="chip-p">45 000 ₽</span></button>
-            <button type="button" class="chip" data-price="60000" data-days="14">Магазин <span class="chip-p">60 000 ₽</span></button>
-            <button type="button" class="chip" data-price="15000" data-days="4">Портфолио <span class="chip-p">15 000 ₽</span></button>
-            <button type="button" class="chip" data-price="80000" data-days="21">Веб-приложение <span class="chip-p">80 000 ₽</span></button>
+            <button type="button" class="chip active" aria-pressed="true" data-price="12000" data-days="3">Лендинг <span class="chip-p">12 000 ₽</span></button>
+            <button type="button" class="chip" aria-pressed="false" data-price="24000" data-days="10">Корпоративный сайт <span class="chip-p">24 000 ₽</span></button>
+            <button type="button" class="chip" aria-pressed="false" data-price="36000" data-days="14">Интернет-магазин <span class="chip-p">36 000 ₽</span></button>
+            <button type="button" class="chip" aria-pressed="false" data-price="8000" data-days="4">Портфолио <span class="chip-p">8 000 ₽</span></button>
+            <button type="button" class="chip" aria-pressed="false" data-price="40000" data-days="21">Веб-приложение <span class="chip-p">40 000 ₽</span></button>
           </div>
 
           <div class="panel-label">Что добавить</div>
           <div class="chip-group" id="calcAddons">
-            <button type="button" class="chip" data-price="5000" data-days="2">Онлайн-оплата <span class="chip-p">+5 000 ₽</span></button>
-            <button type="button" class="chip" data-price="4000" data-days="1">Бот для заявок <span class="chip-p">+4 000 ₽</span></button>
-            <button type="button" class="chip" data-price="3000" data-days="1">Тексты под ключ <span class="chip-p">+3 000 ₽</span></button>
-            <button type="button" class="chip" data-price="5000" data-days="2">Логотип и стиль <span class="chip-p">+5 000 ₽</span></button>
-            <button type="button" class="chip" data-price="4000" data-days="2">SEO-старт <span class="chip-p">+4 000 ₽</span></button>
-            <button type="button" class="chip" data-price="6000" data-days="2">Английская версия <span class="chip-p">+6 000 ₽</span></button>
+            <button type="button" class="chip" aria-pressed="false" data-price="5000" data-days="2">Онлайн-оплата <span class="chip-p">+5 000 ₽</span></button>
+            <button type="button" class="chip" aria-pressed="false" data-price="4000" data-days="1">Бот для заявок в Telegram <span class="chip-p">+4 000 ₽</span></button>
+            <button type="button" class="chip" aria-pressed="false" data-price="3000" data-days="1">Тексты под ключ <span class="chip-p">+3 000 ₽</span></button>
+            <button type="button" class="chip" aria-pressed="false" data-price="5000" data-days="2">Логотип и стиль <span class="chip-p">+5 000 ₽</span></button>
+            <button type="button" class="chip" aria-pressed="false" data-price="4000" data-days="2">SEO-старт <span class="chip-p">+4 000 ₽</span></button>
+            <button type="button" class="chip" aria-pressed="false" data-price="6000" data-days="2">Английская версия <span class="chip-p">+6 000 ₽</span></button>
           </div>
 
           <div class="calc-result-bar">
             <div>
-              <div class="calc-total" id="calcPrice">от 20 000 ₽</div>
+              <div class="calc-total" id="calcPrice">от 12 000 ₽</div>
               <div class="calc-days" id="calcDays">Срок: от 3 дней · Запуск под ключ включён</div>
+              <div class="calc-note">Домен и хостинг вы оплачиваете сами, напрямую провайдеру: обычно 200–500 ₽ в месяц.</div>
             </div>
-            <a href="#cta" class="btn btn-chrome" id="applyCalcBtn">Перенести в заявку</a>
+            <button type="button" class="btn btn-chrome" id="applyCalcBtn">Отправить расчёт в заявку</button>
           </div>
         </div>
 
@@ -336,52 +360,66 @@
           <ol class="process-steps">
             <li>
               <span>01</span>
-              <div><strong>Короткий созвон / чат</strong><small>15 минут на понимание задачи и стиля</small></div>
+              <div><strong>Бриф</strong><small>Созвон или переписка на 30 минут — выясняем, что вам нужно</small></div>
             </li>
             <li>
               <span>02</span>
-              <div><strong>Прототип за 24 часа</strong><small>Показываем живую первую версию</small></div>
+              <div><strong>Прототип за 24 часа</strong><small>Присылаем живой прототип, а не картинку</small></div>
             </li>
             <li>
               <span>03</span>
-              <div><strong>Полировка деталей</strong><small>Доводим визуал, тексты и анимации</small></div>
+              <div><strong>Итерации с вами</strong><small>Правим, пока вы не скажете «вот оно»</small></div>
             </li>
             <li>
               <span>04</span>
-              <div><strong>Релиз и передача</strong><small>Подключаем домен и отдаём доступы</small></div>
+              <div><strong>Запуск и передача</strong><small>Домен и хостинг на ваше имя, доступы и инструкция</small></div>
             </li>
           </ol>
         </div>
       </div>
     </section>
 
+    <!-- 4. FAQ -->
+    <section class="section reveal" id="faq">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">04 / Вопросы</div>
+          <h2>Частые вопросы</h2>
+        </div>
+        <p>Не нашли ответ — спросите в Telegram, ответим по-человечески.</p>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </section>
+
     <!-- 5. FINAL CTA -->
     <section class="section reveal" id="cta">
       <div class="cta-glass">
         <div class="cta-copy">
-          <div class="section-kicker">04 / Старт</div>
-          <h2>Готовы сделать сайт, который цепляет?</h2>
-          <p>Расскажите пару слов о проекте — предложим концепцию и покажем первый прототип уже через 24 часа.</p>
+          <div class="section-kicker">05 / Заявка</div>
+          <h2>Расскажите о своём деле — <span class="cta-accent">а мы предложим, каким может быть сайт</span></h2>
+          <p>Ответим в ближайшее время — спокойно, без навязчивых звонков. Если пока нет текстов или логотипа, поможем и с ними.</p>
           <div class="cta-direct">
             <a href="mailto:team.ac.plus@gmail.com">team.ac.plus@gmail.com</a>
             <span>·</span>
             <a href="https://t.me/acplus_team_bot" target="_blank" rel="noopener noreferrer">@acplus_team_bot</a>
-            <span>·</span>
-            <span>Без навязчивых звонков</span>
+
           </div>
         </div>
-        <form class="cta-form" id="leadForm">
-          <input class="input" type="text" id="leadName" placeholder="Как вас зовут" required />
-          <input class="input" type="text" id="leadContact" placeholder="Telegram (@username) или телефон" required />
-          <textarea class="input" id="leadMessage" rows="3" placeholder="О проекте: ниша, задача или ссылка на текущий сайт"></textarea>
+        <form class="cta-form" id="leadForm" novalidate>
+          <label class="field"><span>Имя</span><input class="input" type="text" id="leadName" placeholder="Как к вам обращаться" autocomplete="name" /><em class="field-err" id="errName"></em></label>
+          <label class="field"><span>Контакт</span><input class="input" type="text" id="leadContact" placeholder="+7 900 123-45-67, @telegram или e-mail" autocomplete="tel" /><em class="field-err" id="errContact"></em></label>
+          <label class="field"><span>Тип проекта</span><select class="input" id="leadType"><option value="">Пока не знаю</option></select></label>
+          <label class="field"><span>О проекте</span><textarea class="input" id="leadMessage" rows="3" placeholder="Что за дело и что нужно от сайта"></textarea></label>
+          <label class="hp" aria-hidden="true">Ваш сайт<input id="hpw" tabindex="-1" autocomplete="off" /></label>
+          <div id="agreeBox"></div>
+          <p class="form-status" id="formStatus" role="alert"></p>
           <button type="submit" class="btn btn-chrome btn-full">Отправить заявку</button>
-          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
         </form>
       </div>
     </section>
 
     <footer class="footer">
-      <div>© 2026 AC+ Team · Сайты, которые работают на ваше дело.</div>
+      <div>© 2026 <b>AC+ Team</b> (ACplus Team) · Сайты, которые работают на ваше дело. <button type="button" class="footer-cookie" id="cookieOpen">Настройки cookie</button></div>
       <div class="footer-links">
         <a href="mailto:team.ac.plus@gmail.com">team.ac.plus@gmail.com</a>
         <a href="https://t.me/acplus_team_bot" target="_blank" rel="noopener noreferrer">Telegram</a>
@@ -389,6 +427,15 @@
       </div>
     </footer>
   </main>
+
+  <div class="cookie glass-panel" id="cookieBar" role="region" aria-label="Cookie" hidden>
+    <p>Мы используем cookie, чтобы понимать, как посетители пользуются сайтом, и делать его удобнее.</p>
+    <details><summary>Подробнее</summary>
+      <p>Если вы нажмёте «Принять», включится Яндекс Метрика: она собирает обезличенную статистику — какие страницы открывают, сколько времени на них проводят, с какого устройства заходят. Эти данные обрабатывает ООО «Яндекс».</p>
+      <p>«Только необходимые» — Метрика не включается, сохраняется только ваш выбор темы и этот ответ. Изменить решение можно в любой момент: ссылка «Настройки cookie» внизу сайта.</p>
+    </details>
+    <div class="cookie-row"><button class="btn btn-chrome" type="button" id="cookieYes">Принять</button><button class="btn btn-glass" type="button" id="cookieNo">Только необходимые</button></div>
+  </div>
 
   <script src="app.js"></script>
 </body>

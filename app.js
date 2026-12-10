@@ -621,13 +621,33 @@ function renderDemo(key) {
 }
 renderDemo('coffee');
 
-document.querySelectorAll('.demo-tab').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.demo-tab').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    renderDemo(btn.dataset.niche);
+// Вкладки примеров + стрелки (на узких экранах ряд прокручивается)
+const demoTabsEl = document.getElementById('demoTabs');
+const demoTabList = [...document.querySelectorAll('.demo-tab')];
+let demoIndex = 0;
+function selectDemo(i) {
+  demoIndex = (i + demoTabList.length) % demoTabList.length;
+  demoTabList.forEach((b, k) => {
+    b.classList.toggle('active', k === demoIndex);
+    b.setAttribute('aria-pressed', String(k === demoIndex));
   });
-});
+  const btn = demoTabList[demoIndex];
+  renderDemo(btn.dataset.niche);
+  if (demoTabsEl.scrollWidth > demoTabsEl.clientWidth) {
+    demoTabsEl.scrollTo({
+      left: btn.offsetLeft - demoTabsEl.offsetLeft - (demoTabsEl.clientWidth - btn.offsetWidth) / 2,
+      behavior: prefersReducedMotion ? 'auto' : 'smooth'
+    });
+  }
+}
+demoTabList.forEach((btn, i) => btn.addEventListener('click', () => selectDemo(i)));
+document.getElementById('tabPrev').addEventListener('click', () => selectDemo(demoIndex - 1));
+document.getElementById('tabNext').addEventListener('click', () => selectDemo(demoIndex + 1));
+
+// Фото в примерах: если не загрузилось — прячем, а не показываем «битую» картинку
+document.addEventListener('error', (e) => {
+  if (e.target && e.target.tagName === 'IMG') e.target.style.visibility = 'hidden';
+}, true);
 
 // Interactive Studio Services Accordion
 document.querySelectorAll('.service-trigger').forEach((trigger) => {
@@ -680,47 +700,206 @@ function updateCalc() {
 
 document.querySelectorAll('#calcTypes .chip').forEach((chip) => {
   chip.addEventListener('click', () => {
-    document.querySelectorAll('#calcTypes .chip').forEach((c) => c.classList.remove('active'));
+    document.querySelectorAll('#calcTypes .chip').forEach((c) => { c.classList.remove('active'); c.setAttribute('aria-pressed', 'false'); });
     chip.classList.add('active');
+    chip.setAttribute('aria-pressed', 'true');
     updateCalc();
   });
 });
 
 document.querySelectorAll('#calcAddons .chip').forEach((chip) => {
   chip.addEventListener('click', () => {
-    chip.classList.toggle('active');
+    chip.setAttribute('aria-pressed', String(chip.classList.toggle('active')));
     updateCalc();
   });
 });
 
-document.getElementById('applyCalcBtn').addEventListener('click', () => {
+// ===== Настройки (правьте здесь) =====
+const BRAND_NAME = 'AC+ Team';
+const TELEGRAM_URL = 'https://t.me/acplus_team_bot';
+// Куда уходят заявки: функция в Yandex Cloud → закрытая группа в Telegram
+const LEAD_ENDPOINT = '/api/lead';
+// Ссылка на политику обработки ПДн. Пока пусто — галочки согласия в форме нет.
+const PRIVACY_URL = '';
+// Номер счётчика Яндекс Метрики (только цифры). Включается, только если посетитель нажал «Принять».
+const METRIKA_ID = '';
+
+const FAQ=[
+["Правда за 24 часа?","Да, если речь о прототипе. Уже на следующий день после брифа вы получаете не картинку, а живой прототип сайта: его можно открыть на телефоне, пролистать и показать коллегам. Готовый сайт с доработками и запуском занимает от трёх дней — точный срок называем заранее, ещё до начала работы."],
+["Почему цены ниже, чем в студиях?","Мы автоматизировали рутину — типовую вёрстку, повторяющийся код, проверку на разных экранах. Освободившееся время уходит на то, что действительно влияет на результат: структуру, тексты и дизайн. Вы платите за работу над вашим проектом, а не за часы, которые он провёл бы в очереди."],
+["Вы используете искусственный интеллект?","Да — так же, как дизайнер использует графический редактор, а бухгалтер — учётную программу. ИИ для нас инструмент, который ускоряет рутинные задачи. Решения принимают люди: мы продумываем структуру, пишем и выверяем код, вручную проверяем каждую страницу и отвечаем за итог. Для вас это значит одно — качественный сайт быстрее и дешевле."],
+["Что нужно от меня?","Немного рассказать о деле: кто ваши клиенты, чем вы отличаетесь и чего ждёте от сайта — продаж, записей или заявок. Тексты, логотип и фотографии ускорят работу, но если их пока нет, это не проблема: поможем написать тексты, подобрать стиль и изображения."],
+["А если результат не понравится?","Именно для этого и нужен прототип: вы видите сайт на раннем этапе и можете повлиять на всё — от структуры страниц до цвета кнопок. Вносим правки до тех пор, пока не скажете «вот оно»."],
+["Смогу ли я сам вносить изменения?","Конечно. Все тексты и цены собраны в одном месте, и перед передачей сайта мы покажем, как их менять — без программиста и без риска что-то сломать. А если со временем понадобится что-то серьёзнее, например новый раздел, это можно заказать как доработку."],
+["Что входит в запуск?","Запуск под ключ входит в стоимость любого проекта. Мы помогаем купить домен и арендовать хостинг — оба оформляются на ваше имя, — подключаем защищённое соединение (https), настраиваем форму заявок и аналитику, проверяем сайт на телефонах и компьютерах. С сентября 2026 года владельцы доменов .ru и .рф подтверждают данные через Госуслуги — проведём вас по шагам."],
+["Что будет после запуска?","Сайт полностью переходит к вам: мы передаём все доступы и короткую инструкцию. Дальше вы сами оплачиваете хостинг и домен напрямую провайдеру — для небольшого сайта это обычно 200–500 ₽ в месяц. Нам после запуска платить ничего не нужно: никаких абонентских плат и подписок."],
+["Как устроена оплата?","Двумя частями: половина — на старте работы, вторая — при запуске сайта. Всё, что нужно для запуска, уже входит в цену. Отдельно оплачиваются только домен и хостинг — и не нам, а напрямую провайдеру."]];
+
+const $ = (sel) => document.querySelector(sel);
+
+// Типы проектов в форме = типы из калькулятора
+const leadType = $('#leadType');
+document.querySelectorAll('#calcTypes .chip').forEach((chip) => {
+  const o = document.createElement('option');
+  o.textContent = chip.childNodes[0].textContent.trim();
+  leadType.appendChild(o);
+});
+
+$('#applyCalcBtn').addEventListener('click', () => {
   const state = getCalcState();
   const addonsText = state.addons.length ? `, опции: ${state.addons.join(', ')}` : '';
-  document.getElementById('leadMessage').value =
-    `Интересует: ${state.type}${addonsText} (ориентир от ${state.price.toLocaleString('ru-RU')} ₽, от ${state.days} ${pluralDaysGenitive(state.days)}).`;
+  $('#leadMessage').value =
+    `Расчёт с сайта: ${state.type}${addonsText} — ориентир от ${state.price.toLocaleString('ru-RU')} ₽, от ${state.days} ${pluralDaysGenitive(state.days)}.`;
+  leadType.value = state.type;
+  $('#cta').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+  setTimeout(() => $('#leadName').focus({ preventScroll: true }), prefersReducedMotion ? 0 : 600);
 });
 
-// Form submit
-function isValidContact(value) {
-  const trimmed = value.trim();
-  if (/^@[a-zA-Z0-9_]{4,32}$/.test(trimmed)) return true;
-  if (/^\+?[\d\s\-()]{10,20}$/.test(trimmed)) {
-    const digits = trimmed.replace(/\D/g, '');
-    return digits.length >= 10 && digits.length <= 15;
+// ===== Вопросы (аккордеон) =====
+const faqList = $('#faqList');
+FAQ.forEach(([q, a], i) => {
+  const row = document.createElement('div');
+  row.className = 'faq-row';
+  row.innerHTML = `<button class="faq-q" type="button" aria-expanded="false" aria-controls="faq${i}"><span></span><i aria-hidden="true"></i></button><div class="faq-a" id="faq${i}" role="region"><p></p></div>`;
+  row.querySelector('.faq-q span').textContent = q;
+  row.querySelector('.faq-a p').textContent = a;
+  row.querySelector('.faq-q').addEventListener('click', (e) => {
+    const open = row.classList.toggle('open');
+    e.currentTarget.setAttribute('aria-expanded', String(open));
+  });
+  faqList.appendChild(row);
+});
+
+// ===== Форма заявки → /api/lead (проверка контакта — как на сервере) =====
+const MAIL_TYPOS = {
+  "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gmal.com": "gmail.com", "gamil.com": "gmail.com",
+  "gmail.co": "gmail.com", "gmail.ru": "gmail.com", "gmail.con": "gmail.com", "gmali.com": "gmail.com",
+  "yandex.ry": "yandex.ru", "yandx.ru": "yandex.ru", "yndex.ru": "yandex.ru", "yandex.ri": "yandex.ru", "ya.ry": "ya.ru",
+  "mail.ry": "mail.ru", "mai.ru": "mail.ru", "mial.ru": "mail.ru", "mail.ri": "mail.ru",
+  "rambler.ry": "rambler.ru", "ranbler.ru": "rambler.ru", "bk.ry": "bk.ru", "inbox.ry": "inbox.ru", "list.ry": "list.ru",
+};
+
+function checkContact(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return { ok: false, error: "Укажите телефон, Telegram или e-mail" };
+
+  // Telegram: @username или ссылка t.me/username (5–32 символа: латиница, цифры, _)
+  const tgm = s.match(/^@([A-Za-z][A-Za-z0-9_]{3,30}[A-Za-z0-9])$/)
+    || s.match(/^(?:https?:\/\/)?(?:www\.)?(?:t|telegram)\.me\/([A-Za-z][A-Za-z0-9_]{3,30}[A-Za-z0-9])\/?$/i);
+  if (tgm) {
+    if (/__/.test(tgm[1])) return { ok: false, error: "Проверьте Telegram: такого имени не бывает" };
+    return { ok: true, kind: "telegram", value: "@" + tgm[1] };
   }
-  return false;
+  if (s.startsWith("@") || /t(elegram)?\.me\//i.test(s))
+    return { ok: false, error: "Проверьте Telegram: от 5 символов, латиница, цифры и _, например @anna_k" };
+  if (/^[A-Za-z][A-Za-z0-9_]{3,30}[A-Za-z0-9]$/.test(s) && /[a-z]/i.test(s))
+    return { ok: false, error: `Если это Telegram, добавьте @ в начале: @${s}` };
+
+  // E-mail
+  if (s.includes("@") && !s.startsWith("@")) {
+    const m = s.toLowerCase().match(/^([a-z0-9._%+-]{1,64})@((?:[\p{L}\p{N}](?:[\p{L}\p{N}-]{0,61}[\p{L}\p{N}])?\.)+[\p{L}]{2,24})$/u);
+    if (!m || m[1].startsWith(".") || m[1].endsWith(".") || m[1].includes(".."))
+      return { ok: false, error: "Проверьте e-mail: должно быть похоже на name@mail.ru" };
+    if (MAIL_TYPOS[m[2]]) return { ok: false, error: `Проверьте e-mail: возможно, имелось в виду ${m[1]}@${MAIL_TYPOS[m[2]]}` };
+    return { ok: true, kind: "email", value: `${m[1]}@${m[2]}`, domain: m[2] };
+  }
+
+  // Телефон: только цифры, пробелы, скобки, дефисы и + в начале
+  if (/^\+?[\d\s()\-.]{7,25}$/.test(s)) {
+    let d = s.replace(/\D/g, "");
+    if (s.startsWith("+")) {
+      if (d.length < 10 || d.length > 15) return { ok: false, error: "Проверьте номер телефона: не хватает или лишние цифры" };
+    } else if (d.length === 11 && /^[78]/.test(d)) {
+      d = "7" + d.slice(1);
+    } else if (d.length === 10 && d[0] === "9") {
+      d = "7" + d;
+    } else {
+      return { ok: false, error: "Проверьте номер: например, +7 900 123-45-67" };
+    }
+    if (d[0] === "7" && d.length !== 11) return { ok: false, error: "Проверьте номер: после +7 должно быть 10 цифр" };
+    if (d[0] === "7" && !/^7[3-9]/.test(d)) return { ok: false, error: "Проверьте номер: такого кода нет" };
+    const tail = d.slice(-7);
+    if (/^(\d)\1+$/.test(tail) || "01234567890".includes(tail) || "9876543210".includes(tail))
+      return { ok: false, error: "Похоже, номер ненастоящий. Проверьте его, пожалуйста" };
+    return { ok: true, kind: "phone", value: "+" + d };
+  }
+
+  return { ok: false, error: "Укажите телефон (+7…), Telegram (@имя) или e-mail" };
 }
 
-document.getElementById('leadForm').addEventListener('submit', (e) => {
+const OPENED_AT = Date.now();
+const form = $('#leadForm');
+if (PRIVACY_URL) {
+  $('#agreeBox').innerHTML = '<label class="agree"><input type="checkbox" id="agree"><span>Согласен на <a href="' + PRIVACY_URL + '" target="_blank" rel="noopener">обработку персональных данных</a></span></label>';
+}
+form.addEventListener('submit', (e) => {
   e.preventDefault();
-  const name = document.getElementById('leadName').value.trim();
-  const contactInput = document.getElementById('leadContact');
-  const statusEl = document.getElementById('formStatus');
-  if (!isValidContact(contactInput.value)) {
-    statusEl.textContent = 'Укажите корректный Telegram (@username) или номер телефона.';
-    contactInput.focus();
-    return;
-  }
-  statusEl.textContent = `Спасибо, ${name}! Заявка принята (демо-режим).`;
-  e.target.reset();
+  const name = $('#leadName').value.trim();
+  const cc = checkContact($('#leadContact').value);
+  const e1 = name.length < 2 ? 'Введите имя, минимум 2 символа' : '';
+  const e2 = cc.ok ? '' : cc.error;
+  $('#errName').textContent = e1;
+  $('#errContact').textContent = e2;
+  $('#leadName').setAttribute('aria-invalid', String(!!e1));
+  $('#leadContact').setAttribute('aria-invalid', String(!!e2));
+  if (e1 || e2) { (e1 ? $('#leadName') : $('#leadContact')).focus(); return; }
+  const status = $('#formStatus');
+  status.textContent = '';
+  if (PRIVACY_URL && !$('#agree').checked) { status.textContent = 'Отметьте согласие на обработку персональных данных'; $('#agree').focus(); return; }
+  const btn = form.querySelector('[type=submit]');
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Отправляем…';
+  fetch(LEAD_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name, contact: cc.value, service: leadType.value, message: $('#leadMessage').value.trim(),
+      website: $('#hpw').value, consent: PRIVACY_URL ? $('#agree').checked : false, page: location.href, ts: OPENED_AT
+    })
+  })
+    .then((r) => r.json())
+    .then((res) => {
+      if (!res.ok && res.field) {
+        const isName = res.field === 'name';
+        $(isName ? '#errName' : '#errContact').textContent = res.error;
+        $(isName ? '#leadName' : '#leadContact').focus();
+        return;
+      }
+      if (!res.ok) throw new Error(res.error || '');
+      const ok = document.createElement('div');
+      ok.className = 'form-ok';
+      ok.setAttribute('role', 'status');
+      ok.tabIndex = -1;
+      ok.innerHTML = '<strong></strong><p></p>';
+      ok.querySelector('strong').textContent = 'Заявка принята, ' + name + '!';
+      ok.querySelector('p').textContent = BRAND_NAME + ' напишет вам в ближайшее время.';
+      form.replaceWith(ok);
+      ok.focus();
+      if (window.ym && METRIKA_ID) ym(+METRIKA_ID, 'reachGoal', 'lead');
+    })
+    .catch((err) => {
+      status.textContent = (err && err.message && err.message.length > 3 ? err.message : 'Не получилось отправить заявку.') + ' Можно написать нам в Telegram: @acplus_team_bot.';
+    })
+    .finally(() => { btn.disabled = false; btn.textContent = label; });
 });
+
+// ===== Cookie и Яндекс Метрика =====
+(function () {
+  const KEY = 'acp-cookie';
+  const bar = $('#cookieBar');
+  const get = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  const set = (v) => { try { localStorage.setItem(KEY, v); } catch (e) {} };
+  function metrika() {
+    if (!/^\d+$/.test(METRIKA_ID) || window.ym) return;
+    (function (m, e, t, r, i, k, a) { m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); }; m[i].l = 1 * new Date();
+      k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a); })
+    (window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+    ym(+METRIKA_ID, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
+  }
+  const choice = get();
+  if (choice === 'all') metrika(); else if (!choice) bar.hidden = false;
+  $('#cookieYes').onclick = () => { set('all'); bar.hidden = true; metrika(); };
+  $('#cookieNo').onclick = () => { const was = get() === 'all'; set('necessary'); bar.hidden = true; if (was && window.ym) location.reload(); };
+  $('#cookieOpen').onclick = () => { bar.hidden = false; $('#cookieYes').focus(); };
+})();
