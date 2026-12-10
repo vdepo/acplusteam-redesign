@@ -1,0 +1,7 @@
+# macOS
+.DS_Store
+
+# Agent skills, local rules & context
+.agents/
+.gemini/
+PROJECT_CONTEXT.md
