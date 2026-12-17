@@ -474,7 +474,7 @@
       ["cvety","Цветочный магазин","Каталог букетов, корзина и оформление доставки ко времени.",["Магазин","Корзина","Доставка"]]
     ];
     document.getElementById('worklist').innerHTML = works.map(([f,n,d,c]) =>
-      `<a class="work" href="works/${f}.html" target="_blank" rel="noopener"><div class="shot"><div class="frame"><iframe src="works/${f}.html" tabindex="-1" aria-hidden="true" title=""></iframe></div><span class="open">Открыть сайт ↗</span></div><div class="wb"><h3>${n}</h3><p>${d}</p><div class="chips2">${c.map(x=>`<span>${x}</span>`).join('')}</div></div></a>`).join('');
+      `<a class="work" href="works/${f}.html" target="_blank" rel="noopener"><div class="shot"><div class="frame"><iframe src="works/${f}.html" tabindex="-1" aria-hidden="true" title=""></iframe></div><span class="w-open">Открыть сайт ↗</span></div><div class="wb"><h3>${n}</h3><p>${d}</p><div class="chips2">${c.map(x=>`<span>${x}</span>`).join('')}</div></div></a>`).join('');
     const fit = () => document.querySelectorAll('.work .frame').forEach(fr => fr.style.setProperty('--s', fr.clientWidth / 1280));
     fit(); addEventListener('resize', fit);
     document.addEventListener('submit', (e) => {
