@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://images.unsplash.com https://mc.yandex.ru https://mc.yandex.com; connect-src 'self' https://mc.yandex.ru https://mc.yandex.com wss://mc.yandex.ru wss://mc.yandex.com; frame-src blob: https://mc.yandex.ru https://mc.yandex.com; child-src blob: https://mc.yandex.ru https://mc.yandex.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://images.unsplash.com https://mc.yandex.ru https://mc.yandex.com; connect-src 'self' https://mc.yandex.ru https://mc.yandex.com wss://mc.yandex.ru wss://mc.yandex.com; frame-src 'self' blob: https://mc.yandex.ru https://mc.yandex.com; child-src 'self' blob: https://mc.yandex.ru https://mc.yandex.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
@@ -208,10 +208,10 @@
 
     <!-- NEW: Работы -->
     <section class="section reveal" id="works">
-      <div class="section-head"><div><div class="section-kicker">02 / Работы<span class="is-new">новое</span></div><h2>Как это <span class="serif">может выглядеть</span></h2></div>
-        <p>Демо-проекты студии. Любой соберём под ваше название, цены и фотографии.</p></div>
+      <div class="section-head"><div><div class="section-kicker">02 / Работы<span class="is-new">новое</span></div><h2>Демо-сайты, <span class="serif">которые работают</span></h2></div>
+        <p>Откройте и покликайте: калькулятор, онлайн-запись, корзина. Любой соберём под ваше дело.</p></div>
       <div class="works" id="worklist"></div>
-      <p class="works-foot">Это демо-проекты. Цифры о заявках и выручке появятся здесь только из реальных заказов, с разрешения клиентов.</p>
+      <p class="works-foot">Компании в демо вымышлены. Реальные кейсы с цифрами добавим после первых заказов, с разрешения клиентов.</p>
     </section>
 
     <!-- NEW: Почему мы -->
@@ -456,7 +456,7 @@
       </div>
       <div class="cols">
         <div><h4>Навигация</h4><a href="#demo">Примеры</a><a href="#works">Работы</a><a href="#services">Услуги</a><a href="#calc">Цены</a><a href="#faq">Вопросы</a></div>
-        <div><h4>Сайты для сферы</h4><a href="#niches">Кухни и мебель</a><a href="#niches">Стоматологии</a><a href="#niches">Салоны красоты</a><a href="#niches">Автосервисы</a></div>
+        <div><h4>Сайты для сферы</h4><a href="works/kuhni.html">Кухни и мебель</a><a href="works/salon.html">Салоны красоты</a><a href="works/avto.html">Автосервисы</a><a href="works/cvety.html">Магазины</a></div>
         <div><h4>Документы</h4><a href="privacy.html">Политика обработки ПДн</a><a href="soglasie.html">Согласие на обработку ПДн</a><button type="button" id="cookieOpen">Настройки cookie</button></div>
       </div>
       <div class="sig"><span class="serif">AC+ Team, 2026</span><span>ACplus Team · сайты, которые работают на ваше дело</span></div>
@@ -476,20 +476,22 @@
   <script>
   {
     const works = [
-      ["Кухни на заказ","Каталог кухонь, калькулятор стоимости и заявка на бесплатный замер.",["Каталог","Калькулятор","Замер"],"#2B1D12","#D69A5C","Кухня под ваш размер за 30 дней","Рассчитать"],
-      ["Стоматология","Услуги с ценами, врачи и онлайн-запись на удобное время.",["Онлайн-запись","Прайс","Врачи"],"#0B2230","#5EC4E8","Лечение без страха и очередей","Записаться"],
-      ["Салон красоты","Мастера, прайс и запись в пару касаний с телефона.",["Мастера","Запись","Акции"],"#2A0F1F","#F472B6","Ваш мастер свободен сегодня в 18:00","Записаться"],
-      ["Автосервис","Прайс на работы, запись на ремонт и отзывы с Яндекс Карт.",["Прайс","Запись","Отзывы"],"#14161C","#F05A28","Ремонт за день, гарантия на работы","Записаться"]
+      ["kuhni","Кухни на заказ","Каталог с фильтром, калькулятор стоимости и запись на замер.",["Каталог","Калькулятор","Заявка"]],
+      ["salon","Салон красоты","Онлайн-запись: услуга, мастер, свободные окна на 10 дней вперёд.",["Онлайн-запись","Мастера","Прайс"]],
+      ["avto","Автосервис","Калькулятор ТО по пробегу, прайс с поиском и запись в сервис.",["Калькулятор ТО","Поиск","Запись"]],
+      ["cvety","Цветочный магазин","Каталог букетов, корзина и оформление доставки ко времени.",["Магазин","Корзина","Доставка"]]
     ];
-    document.getElementById('worklist').innerHTML = works.map(([n,d,c,bg,ac,t,b]) =>
-      `<article class="work"><div class="shot" style="background:radial-gradient(90% 100% at 85% 0%,${ac}66,transparent 70%),${bg}"><div class="mini"><div class="dots"><i></i><i></i><i></i></div><div class="t">${t}</div><div class="l" style="width:62%"></div><div class="l" style="width:40%"></div><div class="k"><span style="background:${ac};color:#0B0B0E">${b}</span><span>Подробнее</span></div><div class="row"><div></div><div></div><div></div></div></div></div><div class="wb"><h3>${n}</h3><p>${d}</p><div class="chips2">${c.map(x=>`<span>${x}</span>`).join('')}<span>Демо</span></div></div></article>`).join('');
-    const niches = [["Кухни и мебель","Каталог, калькулятор, замер"],["Стоматологии","Запись, врачи, прайс"],["Салоны красоты","Мастера, услуги, запись"],["Автосервисы","Прайс, запись, отзывы"]];
+    document.getElementById('worklist').innerHTML = works.map(([f,n,d,c]) =>
+      `<a class="work" href="works/${f}.html" target="_blank" rel="noopener"><div class="shot"><div class="frame"><iframe src="works/${f}.html" tabindex="-1" aria-hidden="true" title=""></iframe></div><span class="open">Открыть сайт ↗</span></div><div class="wb"><h3>${n}</h3><p>${d}</p><div class="chips2">${c.map(x=>`<span>${x}</span>`).join('')}</div></div></a>`).join('');
+    const fit = () => document.querySelectorAll('.work .frame').forEach(fr => fr.style.setProperty('--s', fr.clientWidth / 1280));
+    fit(); addEventListener('resize', fit);
     document.addEventListener('submit', (e) => {
       e.preventDefault(); e.stopImmediatePropagation();
       const s = document.getElementById('formStatus');
       if (s) s.textContent = 'Это демо: заявка не отправлена. На настоящем сайте она придёт в Telegram команды.';
     }, true);
-    document.getElementById('nichelist').innerHTML = niches.map(([b,s]) => `<a href="#works"><span><b>${b}</b><small>${s}</small></span><em>→</em></a>`).join('');
+    const niches = [["Кухни и мебель","Каталог, калькулятор, замер","kuhni"],["Салоны красоты","Мастера, услуги, запись","salon"],["Автосервисы","ТО, прайс, запись","avto"],["Магазины","Каталог, корзина, доставка","cvety"]];
+    document.getElementById('nichelist').innerHTML = niches.map(([b,s,f]) => `<a href="works/${f}.html" target="_blank" rel="noopener"><span><b>${b}</b><small>${s}</small></span><em>↗</em></a>`).join('');
   }
   </script>
   <script src="../app.js"></script>
