@@ -24,10 +24,10 @@
 .shot{position:relative;padding:14px 14px 0;background:var(--iridescent),#0B0B0E}
 .frame{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;border-radius:12px 12px 0 0;border:1px solid rgba(255,255,255,.14);border-bottom:0;background:#fff}
 .frame iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform:scale(var(--s,.4));transform-origin:0 0;pointer-events:none}
-.open{position:absolute;right:24px;top:24px;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font-size:13px;font-weight:700;opacity:0;transform:translateY(-4px);transition:opacity .3s,transform .3s}
-.work:hover .open,.work:focus-visible .open{opacity:1;transform:none}
+.w-open{position:absolute;right:24px;top:24px;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font-size:13px;font-weight:700;opacity:0;transform:translateY(-4px);transition:opacity .3s,transform .3s}
+.work:hover .w-open,.work:focus-visible .w-open{opacity:1;transform:none}
 .work:focus-visible{outline:2px solid #A78BFA;outline-offset:3px}
-@media (hover:none){.open{opacity:1;transform:none}}
+@media (hover:none){.w-open{opacity:1;transform:none}}
 .wb{padding:20px 24px 24px}
 .wb h3{font-size:21px}
 .wb p{margin:6px 0 14px;color:var(--text-muted);font-size:15px}
