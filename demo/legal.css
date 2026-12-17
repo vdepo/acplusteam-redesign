@@ -1,0 +1,31 @@
+/* Страницы документов (политика, согласие) */
+.doc{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:40px 0 24px}
+.doc-crumbs{font-size:13px;color:var(--text-muted);margin-bottom:18px}
+.doc-crumbs a{color:var(--text-muted);text-decoration:none}.doc-crumbs a:hover{color:var(--text)}
+.doc h1{font-size:clamp(34px,5vw,54px);line-height:1.05;letter-spacing:-.03em}
+.doc h1 .serif{display:block;color:#C9BCFC}
+[data-theme="light"] .doc h1 .serif{color:#5B32C9}
+.doc-lead{color:var(--text-muted);margin-top:14px;max-width:60ch}
+.doc-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.doc-meta span{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--border-bright);color:var(--text-muted)}
+.doc-sec{margin-top:22px;padding:28px clamp(20px,4vw,36px);border-radius:var(--radius-lg);background:var(--surface-solid);border:1px solid var(--border)}
+.doc-sec h2{display:flex;gap:14px;align-items:baseline;font-size:22px;letter-spacing:-.02em;margin-bottom:14px}
+.doc-sec h2 i{font-style:normal;font-size:14px;font-weight:600;color:var(--text-muted)}
+.doc-sec p,.doc-sec li{color:var(--text);opacity:.88;font-size:16px;line-height:1.65}
+.doc-sec p+p,.doc-sec p+ul,.doc-sec ul+p{margin-top:10px}
+.doc-sec ul{padding-left:20px;display:grid;gap:6px}
+.doc-sec a{color:#B9A6FB}
+[data-theme="light"] .doc-sec a{color:#5B32C9}
+.goal{margin-top:14px;border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden}
+.goal > div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:16px;padding:14px 18px;border-top:1px solid var(--border)}
+.goal > div:first-child{border-top:0;background:var(--surface)}
+.goal b{font-size:14px;color:var(--text-muted);font-weight:600}
+.goal span{font-size:15px}
+.goal > div:first-child span{font-weight:700;font-size:16px}
+.svc{display:grid;gap:10px;margin-top:12px}
+.svc div{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px;padding:14px 18px;border-radius:var(--radius-md);background:var(--surface);border:1px solid var(--border);font-size:15px}
+.svc b{font-weight:700}
+.svc em{font-style:normal;font-size:12px;margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(244,114,182,.14);color:#F9A8D4;white-space:nowrap}
+[data-theme="light"] .svc em{color:#BE185D;background:#FCE7F3}
+.doc-note{margin-top:22px;padding:16px 20px;border-radius:var(--radius-md);border:1px dashed var(--border-bright);color:var(--text-muted);font-size:14px}
+@media(max-width:600px){.goal > div,.svc div{grid-template-columns:minmax(0,1fr);gap:4px}}
