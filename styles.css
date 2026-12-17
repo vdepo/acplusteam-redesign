@@ -706,6 +706,12 @@ h1 {
   padding: 0;
   min-height: 430px;
   display: block;
+  background: #0C0C0F;
+  transition: background 0.28s ease;
+}
+
+.showcase-browser[data-demo-theme="light"] .showcase-stage {
+  background: #F4F5F8;
 }
 
 /* Embedded Mini-Site Prototypes */
@@ -1894,7 +1900,7 @@ h1 {
   .frame-front { width: 268px; left: 0; bottom: 26px; }
   .frame-back { width: 238px; right: 8px; top: 14px; }
   .frame-side { width: 210px; right: 0; bottom: 10px; }
-  .showcase-stage, .cta-glass { padding: 28px; gap: 28px; }
+  .cta-glass { padding: 28px; gap: 28px; }
   .calc-process-grid { grid-template-columns: 1.15fr 0.95fr; gap: 16px; }
 }
 
@@ -1920,7 +1926,7 @@ h1 {
   .service-trigger { grid-template-columns: 40px 1fr 24px; }
   .s-meta { grid-column: 2; font-size: 13px; white-space: normal; }
   .service-detail { padding-left: 56px; }
-  .showcase-stage, .cta-glass { padding: 24px; }
+  .cta-glass { padding: 24px; }
 }
 
 @media (max-width: 640px) {
