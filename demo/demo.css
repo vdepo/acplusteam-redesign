@@ -20,17 +20,14 @@
 .works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .work{border-radius:var(--radius-lg);background:var(--surface-solid);border:1px solid var(--border);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
 .work:hover{transform:translateY(-4px);border-color:var(--border-bright);box-shadow:0 30px 60px -30px rgba(124,92,240,.45)}
-.shot{height:230px;padding:22px 22px 0;position:relative;overflow:hidden}
-.mini{height:100%;border-radius:14px 14px 0 0;background:#0B0B0E;border:1px solid rgba(255,255,255,.14);border-bottom:0;padding:14px 16px;display:flex;flex-direction:column;gap:9px;color:#fff;transform:translateY(10px);transition:transform .45s ease}
-.work:hover .mini{transform:translateY(0)}
-.mini .dots{display:flex;gap:5px;margin-bottom:4px}.mini .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2)}
-.mini .t{font-weight:800;font-size:19px;line-height:1.12;max-width:75%;letter-spacing:-.02em}
-.mini .l{height:7px;border-radius:4px;background:rgba(255,255,255,.14)}
-.mini .k{margin-top:6px;display:flex;gap:8px;flex-wrap:wrap}
-.mini .k span{padding:7px 13px;border-radius:999px;font-size:12px;font-weight:700}
-.mini .k span+span{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3)}
-.mini .row{display:flex;gap:8px;margin-top:auto;padding-bottom:12px}
-.mini .row div{flex:1;height:44px;border-radius:10px;background:rgba(255,255,255,.07)}
+.work{text-decoration:none;color:var(--text)}
+.shot{position:relative;padding:14px 14px 0;background:var(--iridescent),#0B0B0E}
+.frame{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;border-radius:12px 12px 0 0;border:1px solid rgba(255,255,255,.14);border-bottom:0;background:#fff}
+.frame iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform:scale(var(--s,.4));transform-origin:0 0;pointer-events:none}
+.open{position:absolute;right:24px;top:24px;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font-size:13px;font-weight:700;opacity:0;transform:translateY(-4px);transition:opacity .3s,transform .3s}
+.work:hover .open,.work:focus-visible .open{opacity:1;transform:none}
+.work:focus-visible{outline:2px solid #A78BFA;outline-offset:3px}
+@media (hover:none){.open{opacity:1;transform:none}}
 .wb{padding:20px 24px 24px}
 .wb h3{font-size:21px}
 .wb p{margin:6px 0 14px;color:var(--text-muted);font-size:15px}
